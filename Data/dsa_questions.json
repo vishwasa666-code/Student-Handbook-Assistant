@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What is a data structure?",
+    "answer": "A data structure is a way of organizing and storing data so it can be used efficiently. Examples include arrays, linked lists, stacks, queues, trees and graphs."
+  },
+  {
+    "question": "What is an array?",
+    "answer": "An array stores multiple elements of the same type in a continuous block of memory. Elements are accessed using an index."
+  },
+  {
+    "question": "What is a linked list?",
+    "answer": "A linked list is a linear data structure made of nodes. Each node stores data and a reference to the next node."
+  },
+  {
+    "question": "What is a stack?",
+    "answer": "A stack is a linear data structure that follows LIFO: Last In, First Out. Common operations are push, pop and peek."
+  },
+  {
+    "question": "What is a queue?",
+    "answer": "A queue follows FIFO: First In, First Out. Elements are added at the rear and removed from the front."
+  },
+  {
+    "question": "What is a tree?",
+    "answer": "A tree is a hierarchical data structure made of nodes connected by edges. It has a root node and child nodes."
+  },
+  {
+    "question": "What is a binary tree?",
+    "answer": "A binary tree is a tree in which each node can have at most two children, commonly called the left and right child."
+  },
+  {
+    "question": "What is a graph?",
+    "answer": "A graph is a collection of vertices (nodes) and edges that connect pairs of vertices. Graphs can be directed or undirected."
+  },
+  {
+    "question": "What is linear search?",
+    "answer": "Linear search checks each element one by one until the target is found or the list ends. Its worst-case time complexity is O(n)."
+  },
+  {
+    "question": "What is binary search?",
+    "answer": "Binary search repeatedly divides a sorted search range in half. Its time complexity is O(log n)."
+  },
+  {
+    "question": "What is time complexity?",
+    "answer": "Time complexity describes how an algorithm's running time grows as the input size increases, often expressed using Big O notation."
+  },
+  {
+    "question": "What is recursion?",
+    "answer": "Recursion is a programming technique in which a function calls itself. A base case is needed to stop the calls."
+  },
+  {
+    "question": "What is hashing?",
+    "answer": "Hashing uses a hash function to convert a key into an index for fast storage and retrieval, typically in a hash table."
+  },
+  {
+    "question": "What is sorting?",
+    "answer": "Sorting arranges data in a particular order, such as ascending or descending. Examples include bubble sort, insertion sort and merge sort."
+  },
+  {
+    "question": "What is an algorithm?",
+    "answer": "An algorithm is a finite sequence of clear steps used to solve a problem or perform a task."
+  }
+]

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Handbook Chatbot</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">SH</div><div><b>Student Hub</b><small>HANDBOOK ASSISTANT</small></div></div>
+    <div class="side-label">YOUR ASSISTANT</div>
+    <div class="nav active">✦ &nbsp; New conversation</div>
+    <div class="side-label">QUICK TOPICS</div>
+    <button class="topic" data-q="What are the attendance requirements?">Attendance policy</button>
+    <button class="topic" data-q="Explain the student examination rules.">Examination rules</button>
+    <button class="topic" data-q="Explain arrays and linked lists in DSA.">DSA concepts</button>
+    <button class="topic" data-q="How do I contact the university office?">University support</button>
+    <div class="sidebar-bottom"><span class="dot"></span> Ready to help</div>
+  </aside>
+  <main class="main">
+    <header><div><span class="eyebrow">STUDENT SUPPORT</span><h1>Student Handbook Chatbot</h1><p>Find answers to academic and campus questions.</p></div><div class="avatar">SH</div></header>
+    <section class="welcome" id="welcome"><div class="spark">✦</div><h2>How can I help you today?</h2><p>Ask a question about your student handbook or learn a DSA concept.</p>
+      <div class="suggestions">
+        <button data-q="What are the attendance requirements?"><b>Attendance</b><span>Understand attendance rules</span></button>
+        <button data-q="What is a data structure?"><b>Data Structures</b><span>Learn important DSA topics</span></button>
+        <button data-q="What are the examination guidelines?"><b>Examinations</b><span>Review exam information</span></button>
+      </div>
+    </section>
+    <section id="chat" class="chat"></section>
+    <div class="composer-wrap">
+      <form id="uploadForm" class="upload"><label for="pdf">＋ Upload handbook PDF</label><input id="pdf" name="file" type="file" accept="application/pdf"><span id="uploadStatus">PDF not uploaded yet</span></form>
+      <form id="askForm" class="composer"><textarea id="question" placeholder="Ask anything about your handbook..." rows="1"></textarea><button type="submit" aria-label="Send">➤</button></form>
+      <div class="footnote">AI responses can make mistakes. Check official university notices for important decisions.</div>
+    </div>
+  </main>
+</div>
+<script>
+const chat=document.getElementById('chat'), welcome=document.getElementById('welcome');
+function addMessage(text,who){welcome.style.display='none';const el=document.createElement('div');el.className='message '+who;const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;el.appendChild(bubble);chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el;}
+async function ask(q){if(!q.trim())return;addMessage(q,'user');const loading=addMessage('Thinking...','bot');try{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const d=await r.json();loading.querySelector('.bubble').textContent=d.answer||'No answer returned.';}catch(e){loading.querySelector('.bubble').textContent='Could not connect to the server. Please try again.';}}
+document.getElementById('askForm').addEventListener('submit',e=>{e.preventDefault();const box=document.getElementById('question');const q=box.value;box.value='';ask(q);});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+document.getElementById('uploadForm').addEventListener('submit',e=>e.preventDefault());
+document.getElementById('pdf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append('file',f);const status=document.getElementById('uploadStatus');status.textContent='Uploading...';try{const r=await fetch('/upload',{method:'POST',body:fd});const d=await r.json();status.textContent=d.message;}catch(err){status.textContent='Upload failed.';}});
+</script>
+</body></html>
